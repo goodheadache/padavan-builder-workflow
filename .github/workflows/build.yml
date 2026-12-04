@@ -49,6 +49,7 @@ jobs:
       run: |
         cp build.config padavan-ng/trunk/.config
         cd padavan-ng/trunk
+        find user/busybox -maxdepth 2 -type f -name "*config*" -exec sed -i 's/CONFIG_FEATURE_IP_LINK_CAN=y/# CONFIG_FEATURE_IP_LINK_CAN is not set/g' {} +
         ./clear_tree.sh
         ./build_firmware.sh
 
